@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+
+<title>ALOK MISHRA | Cricket Analysis</title>
+
+<meta name="description" content="Explore cricket match insights, team analysis, player performance and match reports with ALOK MISHRA.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #e8bd62;
+    --light-gold: #ffe5a3;
+    --dark-gold: #95651e;
+    --black: #080808;
+}
+
+body {
+    min-height: 100svh;
+    background:
+        radial-gradient(ellipse at 50% 10%, #3b2b13 0%, transparent 48%),
+        radial-gradient(circle at 90% 90%, #24190c 0%, transparent 35%),
+        #070707;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px;
+    padding: 20px 20px 15px;
+    background: linear-gradient(150deg, #17130d, #090909 55%, #17120b);
+    border: 1px solid rgba(232,189,98,.55);
+    box-shadow:
+        0 0 35px rgba(210,158,64,.13),
+        inset 0 0 25px rgba(232,189,98,.035);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: rgba(225,174,75,.10);
+    filter: blur(80px);
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.topline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    margin-bottom: 13px;
+}
+
+.dot {
+    height: 6px;
+    width: 6px;
+    background: #eac36e;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #eac36e;
+}
+
+.logo-box {
+    height: 108px;
+    width: 108px;
+    margin: auto;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(145deg, #fff0b9, #a36c24, #f4d58a);
+    box-shadow: 0 0 30px rgba(232,189,98,.28);
+    position: relative;
+}
+
+.logo-box img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #111;
+    border: 3px solid #17120a;
+}
+
+h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    text-align: center;
+    font-size: clamp(43px, 12vw, 57px);
+    font-weight: 900;
+    line-height: .95;
+    letter-spacing: 1.5px;
+    margin-top: 14px;
+    background: linear-gradient(180deg, #fff3c7 5%, #e9bd64 48%, #a36b24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 3px 12px rgba(232,189,98,.15));
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 10px;
+    color: #c7b58e;
+    letter-spacing: 3px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.divider {
+    width: 75%;
+    height: 1px;
+    margin: 17px auto;
+    background: linear-gradient(90deg, transparent, #c99b49, transparent);
+}
+
+.intro {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #c5c0b6;
+    max-width: 310px;
+    margin: 0 auto 15px;
+}
+
+.section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    color: var(--light-gold);
+    font-size: 17px;
+    letter-spacing: 1.7px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 47px;
+    padding: 9px;
+    border-radius: 10px;
+    background: linear-gradient(110deg, rgba(232,189,98,.10), rgba(255,255,255,.025));
+    border: 1px solid rgba(232,189,98,.20);
+    font-size: 10px;
+    font-weight: 700;
+    color: #eee4cf;
+}
+
+.icon {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 7px;
+    background: rgba(232,189,98,.13);
+    color: #f4d28b;
+    font-size: 14px;
+}
+
+.join-btn {
+    width: 100%;
+    height: 52px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #a66e20, #f4d58c, #c38b37);
+    color: #100d07;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+    cursor: pointer;
+    box-shadow: 0 5px 22px rgba(232,189,98,.25);
+    transition: .25s;
+    animation: glow 2.2s infinite;
+}
+
+.join-btn:active {
+    transform: scale(.97);
+}
+
+@keyframes glow {
+    0%,100% { box-shadow: 0 5px 18px rgba(232,189,98,.22); }
+    50% { box-shadow: 0 5px 30px rgba(232,189,98,.52); }
+}
+
+.join-note {
+    text-align: center;
+    font-size: 9px;
+    color: #a99a7c;
+    margin-top: 8px;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 17px;
+    padding-top: 11px;
+    border-top: 1px solid rgba(232,189,98,.17);
+    color: #8e836d;
+    font-size: 9px;
+    letter-spacing: .5px;
+}
+
+.footer span {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+@media (max-height: 700px) {
+    .card {
+        padding: 13px 16px 11px;
+    }
+    .logo-box {
+        height: 78px;
+        width: 78px;
+    }
+    h1 {
+        font-size: 43px;
+        margin-top: 9px;
+    }
+    .divider {
+        margin: 11px auto;
+    }
+    .intro {
+        margin-bottom: 10px;
+    }
+    .feature {
+        min-height: 40px;
+    }
+    .join-btn {
+        margin-top: 12px;
+        height: 46px;
+    }
+    .footer {
+        margin-top: 11px;
+    }
+}
+
+@media (max-width: 350px) {
+    .card {
+        padding: 15px 12px;
+    }
+    .feature {
+        font-size: 9px;
+        gap: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <div class="topline">
+        <span class="dot"></span>
+        CRICKET INSIGHTS & ANALYSIS
+        <span class="dot"></span>
+    </div>
+
+    <div class="logo-box">
+        <img src="./logo.png" alt="Alok Mishra Logo"
+             onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(145deg,#fff0b9,#a36c24,#f4d58a)'">
+    </div>
+
+    <h1>ALOK MISHRA</h1>
+
+    <div class="subtitle">CRICKET ANALYSIS • MATCH INSIGHTS</div>
+
+    <div class="divider"></div>
+
+    <p class="intro">
+        Explore cricket through detailed match insights,
+        team reports and performance-based analysis.
+    </p>
+
+    <div class="section-label">WHAT YOU CAN EXPLORE</div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="icon">🏏</div>
+            <span>Match Analysis</span>
+        </div>
+
+        <div class="feature">
+            <div class="icon">📊</div>
+            <span>Match Reports</span>
+        </div>
+
+        <div class="feature">
+            <div class="icon">⚡</div>
+            <span>Live Match Insights</span>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🎯</div>
+            <span>Team Performance</span>
+        </div>
+
+        <div class="feature">
+            <div class="icon">📈</div>
+            <span>Player Statistics</span>
+        </div>
+
+        <div class="feature">
+            <div class="icon">🔍</div>
+            <span>Match Updates</span>
+        </div>
+
+    </div>
+
+    <button class="join-btn" id="joinBtn">
+        ✦ EXPLORE TELEGRAM CHANNEL ✦
+    </button>
+
+    <div class="join-note">
+        Tap to explore cricket insights on Telegram
+    </div>
+
+    <div class="footer">
+        ADVERTISING & CAMPAIGN MANAGEMENT<br>
+        <span>Ads by tg - @MGSAds</span>
+    </div>
+
+</main>
+
+<script>
+(function () {
+    const joinBtn = document.getElementById('joinBtn');
+
+    joinBtn.addEventListener('click', function () {
+        window.open(
+            'https://t.me/+BW2o9BgFTLIwYjY1',
+            '_blank',
+            'noopener,noreferrer'
+        );
+    });
+})();
+</script>
+
+</body>
+</html>
